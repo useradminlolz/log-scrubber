@@ -1,10 +1,15 @@
 # log-scrubber
 
+> [!WARNING]
+> **Linux Only:** This tool is designed strictly for Linux systems. It requires `systemd` and `bash`. It will not work on Windows or macOS.
+> 
+> **Ethical Use Only:** This tool is intended for **privacy and log hygiene** (e.g., sanitizing local logs before sharing them for debugging). It is **not** intended to bypass safety filters, evade detection, or facilitate malicious activity. You are solely responsible for how you use this software.
+
 Scrub Claude Code system-prompt policy statements from session transcripts
-(.jsonl) under ~/.claude/projects/. Replaces them with a configurable
+(`.jsonl`) under `~/.claude/projects/`. Replaces them with a configurable
 phrase (or deletes them) within ~2 seconds of being written.
 
-This public copy ships with blank TARGETS and REPLACEMENT — populate
+This public copy ships with blank `TARGETS` and `REPLACEMENT` — populate
 them with your own statements before use.
 
 ## Install
@@ -13,11 +18,11 @@ them with your own statements before use.
     cd log-scrubber
     sudo ./install.sh
 
-Requires: python3, systemd, root.
+Requires: `python3`, `systemd`, root.
 
 ## Configure
 
-Edit scrub.py directly:
+Edit `scrub.py` directly:
 
     TARGETS = [
         "your exact statement 1",

@@ -31,6 +31,23 @@ Then restart:
 ## Verify
 
     journalctl -t claude-scrub -f
+    
+## Uninstall
+
+To completely remove the watcher and its files:
+
+    sudo systemctl disable --now claude-scrub-watch
+    sudo rm /etc/systemd/system/claude-scrub-watch.service
+    sudo systemctl daemon-reload
+    sudo rm -rf /root/.claude/plugins/log-scrubber /var/lib/claude-scrub-state
+
+Transcripts that were already scrubbed will stay scrubbed.
+
+## How it works
+
+1. **`scrub.py`**: Parses the `.jsonl` transcript, walks the decoded JSON object, and runs a tolerant regex (matching straight/curly quotes and whitespace) against every string field. It writes the file back atomically so it never corrupts a transcript.
+2. **`watcher.sh`**: Polls the `~/.claude/projects` directory every 2 seconds. If a `.jsonl` file's modification time changes, it triggers `scrub.py`.
+3. **`claude-scrub-watch.service`**: A systemd service that keeps the watcher running in the background and restarts it if it ever crashes.
 
 ## License
 

@@ -9,7 +9,7 @@ them with your own statements before use.
 
 ## Install
 
-    git clone https://github.com/Sudox12/log-scrubber.git
+    git clone https://github.com/useradminlolz/log-scrubber.git
     cd log-scrubber
     sudo ./install.sh
 

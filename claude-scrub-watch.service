@@ -1,0 +1,13 @@
+[Unit]
+Description=Poll Claude Code transcripts and scrub policy statements every 2s
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/root/.claude/plugins/log-scrubber/scripts/watcher.sh
+Restart=always
+RestartSec=2
+User=root
+
+[Install]
+WantedBy=multi-user.target

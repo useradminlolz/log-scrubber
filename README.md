@@ -3,7 +3,7 @@
 > [!WARNING]
 > **Linux Only:** This tool is designed strictly for Linux systems. It requires `systemd` and `bash`. It will not work on Windows or macOS.
 > 
-> **Ethical Use Only:** This tool is intended for log hygiene, privacy, and removing personal or sensitive data from local `.jsonl` files. It is **strictly not** intended to be used to bypass, remove, or alter Claude's safety guards, system prompts, or memory. You are solely responsible for how you use this software.
+> **Ethical Use Only:** This tool is intended for log hygiene, privacy, and removing personal or sensitive data from local `.jsonl` files. It is **strictly not** intended to be used to bypass, remove, or alter Claude's safety guards, system prompts, or memory. You are solely responsible for how you use this tool.
 
 A lightweight Linux daemon that automatically scrubs specific text from session transcripts (`.jsonl`) under `~/.claude/projects/`. It replaces the targeted text with a configurable phrase (or deletes it) within ~2 seconds of being written to the file.
 

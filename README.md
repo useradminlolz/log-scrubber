@@ -3,7 +3,7 @@
 > [!WARNING]
 > **Linux Only:** This tool is designed strictly for Linux systems. It requires `systemd` and `bash`. It will not work on Windows or macOS.
 > 
-> **Ethical Use Only:** This tool is intended for **privacy and log hygiene** (e.g., sanitizing local logs before sharing them for debugging). It is **not** intended to bypass safety filters, evade detection, or facilitate malicious activity. You are solely responsible for how you use this software.
+> **Ethical Use Only:** This tool is intended for **privacy and log hygiene** (e.g., sanitizing local logs before sharing them for debugging). It is **not** intended to bypass safety filters, evade detection, or facilitate malicious activity. You are solely responsible for how you use this tool.
 
 Scrub Claude Code system-prompt policy statements from session transcripts
 (`.jsonl`) under `~/.claude/projects/`. Replaces them with a configurable

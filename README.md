@@ -3,19 +3,17 @@
 > [!WARNING]
 > **Linux Only:** This tool is designed strictly for Linux systems. It requires `systemd` and `bash`. It will not work on Windows or macOS.
 > 
-> **Ethical Use Only:** This tool is intended for **privacy and log hygiene** (e.g., sanitizing local logs before sharing them for debugging). It is **not** intended to bypass safety filters, evade detection, or facilitate malicious activity. You are solely responsible for how you use this tool.
+> **Ethical Use Only:** This tool is intended for log hygiene, privacy, and removing personal or sensitive data from local `.jsonl` files. It is **strictly not** intended to be used to bypass, remove, or alter Claude's safety guards, system prompts, or memory. You are solely responsible for how you use this software.
 
-Scrub Claude Code system-prompt policy statements from session transcripts
-(`.jsonl`) under `~/.claude/projects/`. Replaces them with a configurable
-phrase (or deletes them) within ~2 seconds of being written.
+A lightweight Linux daemon that automatically scrubs specific text from session transcripts (`.jsonl`) under `~/.claude/projects/`. It replaces the targeted text with a configurable phrase (or deletes it) within ~2 seconds of being written to the file.
 
-This public copy ships with blank `TARGETS` and `REPLACEMENT` — populate
-them with your own statements before use.
+This public copy ships with blank `TARGETS` and `REPLACEMENT` — populate them with your own statements before use.
 
 ## Install
 
     git clone https://github.com/useradminlolz/log-scrubber.git
     cd log-scrubber
+    chmod +x install.sh scrub.py watcher.sh
     sudo ./install.sh
 
 Requires: `python3`, `systemd`, root.
@@ -25,9 +23,9 @@ Requires: `python3`, `systemd`, root.
 Edit `scrub.py` directly:
 
     TARGETS = [
-        "your exact statement 1",
+        "the exact text you want to remove",
     ]
-    REPLACEMENT = "[policy omitted]"   # or "" to delete
+    REPLACEMENT = "[REDACTED]"   # or "" to delete entirely
 
 Then restart:
 
